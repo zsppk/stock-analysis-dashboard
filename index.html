@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 智能股票分析仪表板</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>📈 智能股票分析仪表板</h1>
+        <p>实时监控  技术分析  智能投资</p>
+    </header>
+
+    <main>
+        <!-- 股票搜索区域 -->
+        <section class="search-section">
+            <h2>🔍 股票搜索</h2>
+            <div class="search-box">
+                <input type="text" id="stockInput" placeholder="输入股票代码 (如: AAPL, TSLA, MSFT)">
+                <button onclick="searchStock()">搜索</button>
+            </div>
+        </section>
+
+        <!-- 股票信息显示区域 -->
+        <section class="stock-info" id="stockInfo" style="display: none;">
+            <h2 id="stockName">股票名称</h2>
+            <div class="price-info">
+                <span class="current-price" id="currentPrice">--</span>
+                <span class="price-change" id="priceChange">--</span>
+            </div>
+        </section>
+
+        <!-- 图表区域 -->
+        <section class="chart-section">
+            <h2>📊 价格走势图</h2>
+            <canvas id="priceChart"></canvas>
+        </section>
+
+        <!-- 技术指标区域 -->
+        <section class="indicators-section">
+            <h2>📈 技术指标</h2>
+            <div class="indicators-grid">
+                <div class="indicator-card">
+                    <h3>MA5</h3>
+                    <span id="ma5">--</span>
+                </div>
+                <div class="indicator-card">
+                    <h3>MA20</h3>
+                    <span id="ma20">--</span>
+                </div>
+                <div class="indicator-card">
+                    <h3>RSI</h3>
+                    <span id="rsi">--</span>
+                </div>
+                <div class="indicator-card">
+                    <h3>MACD</h3>
+                    <span id="macd">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 投资组合区域 -->
+        <section class="portfolio-section">
+            <h2>💰 我的投资组合</h2>
+            <div class="portfolio-controls">
+                <input type="text" id="portfolioStock" placeholder="股票代码">
+                <input type="number" id="portfolioShares" placeholder="持股数量">
+                <input type="number" id="portfolioPrice" placeholder="买入价格">
+                <button onclick="addToPortfolio()">添加到组合</button>
+            </div>
+            <div class="portfolio-list" id="portfolioList">
+                <!-- 投资组合项目将在这里显示 -->
+            </div>
+            <div class="portfolio-summary">
+                <h3>投资组合总览</h3>
+                <p>总价值: <span id="totalValue">0.00</span></p>
+                <p>总盈亏: <span id="totalProfit">0.00</span></p>
+                <p>收益率: <span id="totalReturn">0.00%</span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 智能股票分析仪表板 | 数据来源: Alpha Vantage API</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/stock-api.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/portfolio.js"></script>
+</body>
+</html>
